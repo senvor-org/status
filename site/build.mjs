@@ -51,7 +51,8 @@ function page({ path, title, description, body, pageId }) {
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${SITE}/og.png">
-<meta name="theme-color" content="#fbfaff">
+<meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0a14" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/json" href="/status.json" title="senvor status data">
 <link rel="preconnect" href="https://fonts.googleapis.com">

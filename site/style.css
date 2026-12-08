@@ -11,6 +11,18 @@
   --none: #e4e0ee;
   color-scheme: light;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0a14; --surface: #15111f; --surface-2: #1a1526; --line: rgba(226,220,255,.08); --line-strong: rgba(226,220,255,.15);
+    --ink: #f3f0fa; --ink-2: #cdc6dc; --muted: #958ea8; --faint: #5f5873;
+    --accent: #7c4dff; --accent-ink: #b9a2fb; --accent-soft: rgba(139,92,246,.15); --brand: #f1ebff;
+    --ok: #4ade80; --ok-soft: rgba(74,222,128,.1); --warn: #fbbf24; --warn-soft: rgba(251,191,36,.12); --bad: #f87171; --bad-soft: rgba(248,113,113,.12);
+    --none: #2a2338;
+    color-scheme: dark;
+  }
+  .button:hover { background: #241d33; }
+  .button.primary:hover { background: #8f66ff; }
+}
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
 body { font: 15px/1.5 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
