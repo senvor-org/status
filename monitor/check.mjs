@@ -1,11 +1,6 @@
 /**
- * @fileoverview Forke Platform
- * @copyright (c) 2026 Forke Inc. (https://www.forke.space/)
- *
- * Source-Available License (Non-Commercial / Fair Source).
- * This source code is open for inspection, learning, and personal development.
- * Commercial use, hosting, or resale as a paid service without an explicit
- * commercial license from Forke Inc. is strictly prohibited.
+ * Copyright (c) 2026 senvor
+ * SPDX-License-Identifier: MIT
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
@@ -15,11 +10,11 @@ const DATA = process.argv[2] || 'data/status.json'
 const CONFIG = JSON.parse(await readFile(new URL('./components.json', import.meta.url)))
 const NOTES = JSON.parse(await readFile(new URL('./notes.json', import.meta.url)))
 const FALSE_ALARMS = JSON.parse(await readFile(new URL('./false-alarms.json', import.meta.url)))
-const UA = 'ForkeStatus/2.0 (+https://status.forke.space)'
+const UA = 'SenvorStatus/2.0 (+https://status.usesenvor.com)'
 const DAYS = 366
 const SAMPLES = 288
 const SLOW_MS = 4000
-const RENAMED = { mail: 'mail_api' }
+const RENAMED = { mail: 'api' }
 const RANK = { operational: 0, degraded: 1, down: 2 }
 
 async function probe(url, expect) {
@@ -84,7 +79,7 @@ const LAG_REASON = {
 
 async function check(c, mail, mailAPI) {
   if (c.url) return probeHTTP(c)
-  if (!mail) return mailAPI.status === 'down' ? { status: 'down', reason: 'Forke Mail is not responding', inherited: true } : null
+  if (!mail) return mailAPI.status === 'down' ? { status: 'down', reason: 'senvor is not responding', inherited: true } : null
   const m = (mail.components || []).find((x) => x.id === c.id)
   if (!m || m.status === 'not_enabled') return { status: 'hidden' }
   if (c.tls) {
@@ -141,7 +136,7 @@ if (http.every((c) => results[c.id].status === 'down') && !(await checkerOnline(
   process.exit(0)
 }
 for (const c of all) {
-  if (!results[c.id]) results[c.id] = await check(c, mail, results.mail_api)
+  if (!results[c.id]) results[c.id] = await check(c, mail, results.api)
 }
 
 for (const c of all) {

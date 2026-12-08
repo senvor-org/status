@@ -1,16 +1,11 @@
 /**
- * @fileoverview Forke Platform
- * @copyright (c) 2026 Forke Inc. (https://www.forke.space/)
- *
- * Source-Available License (Non-Commercial / Fair Source).
- * This source code is open for inspection, learning, and personal development.
- * Commercial use, hosting, or resale as a paid service without an explicit
- * commercial license from Forke Inc. is strictly prohibited.
+ * Copyright (c) 2026 senvor
+ * SPDX-License-Identifier: MIT
  */
 
-export const SITE = 'https://status.forke.space'
-export const MAIL = 'https://mail.forke.space'
-export const SUPPORT = 'support@forke.space'
+export const SITE = 'https://status.usesenvor.com'
+export const MAIL = 'https://app.usesenvor.com'
+export const SUPPORT = 'support@usesenvor.com'
 const RANK = { operational: 0, degraded: 1, down: 2 }
 const LABEL = { operational: 'Operational', degraded: 'Degraded', down: 'Outage', unknown: 'No data' }
 const DAY = 86400000
@@ -134,7 +129,7 @@ export function renderMail(m, win = DEFAULT_MAIL_WINDOW) {
   const w = m.windows[win]
   const lim = m.limits || {}
   const btn = (k, label) => `<button type="button" data-window="${k}" aria-pressed="${k === win}"${m.windows[k] ? '' : ' disabled'}>${label}</button>`
-  return `<section class="card" id="mail"><div class="card-head"><div><h2>Email delivery</h2><p>Every email sent through Forke Mail, across all accounts, through ${esc(m.infrastructure || 'Amazon SES')}</p></div>
+  return `<section class="card" id="mail"><div class="card-head"><div><h2>Email delivery</h2><p>Every email sent through senvor, across all accounts, through ${esc(m.infrastructure || 'Amazon SES')}</p></div>
     <div class="seg">${btn('24h', '24 hours')}${btn('30d', '30 days')}${btn('90d', '90 days')}${btn('all', 'All time')}</div></div>
     <div class="card-body">${w ? `<div class="grid">
       <div class="stat"><span>Delivered ${info('Share of sent emails the recipient’s mail server accepted.')}</span><b>${pct(w.delivery_rate)}</b><small>${(w.delivered ?? 0).toLocaleString('en-US')} of ${(w.sent ?? 0).toLocaleString('en-US')} sent</small></div>

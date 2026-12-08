@@ -21,6 +21,7 @@ concurrency:
 # Only a real problem in our own code (check.mjs) fails the run.
 jobs:
   check:
+    if: vars.MONITOR_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -60,8 +61,8 @@ jobs:
           cp data/status.json "$out/status.json"
           cd "$out"
           git init -q -b data
-          git config user.name "forke-status"
-          git config user.email "status@forke.space"
+          git config user.name "senvor-status"
+          git config user.email "status@usesenvor.com"
           git add status.json
           git commit -q -m "status $(date -u +%Y-%m-%dT%H:%MZ)"
           for wait in 10 20 30 60 0; do
