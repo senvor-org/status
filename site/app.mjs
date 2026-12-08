@@ -116,6 +116,21 @@ if (notice) {
   history.replaceState(null, '', location.pathname + location.hash)
 }
 
+function syncMode() {
+  let choice = 'system'
+  try { choice = localStorage.getItem('senvor.theme') || 'system' } catch {}
+  document.querySelectorAll('.mode button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.mode === choice)))
+}
+document.querySelectorAll('.mode button').forEach((b) => b.addEventListener('click', () => {
+  try {
+    if (b.dataset.mode === 'system') localStorage.removeItem('senvor.theme')
+    else localStorage.setItem('senvor.theme', b.dataset.mode)
+  } catch {}
+  window.senvorTheme?.()
+  syncMode()
+}))
+syncMode()
+
 render()
 load()
 setInterval(load, 60000)
