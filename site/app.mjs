@@ -1,17 +1,12 @@
 /**
- * @fileoverview Forke Platform
- * @copyright (c) 2026 Forke Inc. (https://www.forke.space/)
- *
- * Source-Available License (Non-Commercial / Fair Source).
- * This source code is open for inspection, learning, and personal development.
- * Commercial use, hosting, or resale as a paid service without an explicit
- * commercial license from Forke Inc. is strictly prohibited.
+ * Copyright (c) 2026 senvor
+ * SPDX-License-Identifier: MIT
  */
 
 import { renderBanner, renderSystems, renderMail, renderIncidents, renderHistory, DEFAULT_MAIL_WINDOW, MAIL } from './render.mjs'
 
 const params = new URLSearchParams(location.search)
-const DATA_URL = params.get('data') || 'https://raw.githubusercontent.com/forke-org/forke-status/data/status.json'
+const DATA_URL = params.get('data') || 'https://raw.githubusercontent.com/senvor-org/status/data/status.json'
 const LIVE = `${MAIL}/api/public/status`
 const LIVE_IDS = ['transactional', 'broadcasts', 'workflows', 'webhooks', 'email_events', 'smtp']
 const page = document.body.dataset.page
@@ -107,7 +102,7 @@ form?.addEventListener('submit', async (e) => {
     msg.textContent = res.ok ? 'Check your inbox and click the link to confirm.' : res.status === 422 ? 'That email address does not look right.' : 'Could not subscribe right now. Try again in a minute.'
     msg.className = `msg ${res.ok ? 'ok' : 'bad'}`
   } catch {
-    msg.textContent = 'Could not reach Forke Mail. Try again in a minute.'
+    msg.textContent = 'Could not reach senvor. Try again in a minute.'
     msg.className = 'msg bad'
   }
   btn.disabled = false

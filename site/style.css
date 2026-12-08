@@ -1,17 +1,15 @@
-/*
- * Copyright (c) 2026 Forke Inc. (https://www.forke.space/)
- * Source-Available License (Non-Commercial / Fair Source).
- * Open for inspection, learning, and non-commercial development.
- * Commercial use, hosting, or resale without authorization is strictly prohibited.
+/**
+ * Copyright (c) 2026 senvor
+ * SPDX-License-Identifier: MIT
  */
 
 :root {
-  --bg: #151414; --surface: #1C1B1A; --surface-2: #22201F; --line: #f0e3de20; --line-strong: #f0e3de38;
-  --ink: #F4F4F5; --ink-2: #d4d0cd; --muted: #8E8E93; --faint: #5f5c5a;
-  --accent: #FF7A00; --accent-ink: #FFA347; --accent-soft: rgba(255,122,0,.1);
-  --ok: #4ade80; --ok-soft: rgba(74,222,128,.1); --warn: #fbbf24; --warn-soft: rgba(251,191,36,.12); --bad: #f87171; --bad-soft: rgba(248,113,113,.12);
-  --none: #2a2827;
-  color-scheme: dark;
+  --bg: #fbfaff; --surface: #ffffff; --surface-2: #f6f4fb; --line: rgba(44,0,96,.09); --line-strong: rgba(44,0,96,.16);
+  --ink: #18122b; --ink-2: #3d3552; --muted: #6f6883; --faint: #a29cb4;
+  --accent: #2c0060; --accent-ink: #6a2fd1; --accent-soft: rgba(106,47,209,.09); --brand: #2c0060;
+  --ok: #16a34a; --ok-soft: rgba(22,163,74,.09); --warn: #d97706; --warn-soft: rgba(217,119,6,.1); --bad: #dc2626; --bad-soft: rgba(220,38,38,.08);
+  --none: #e4e0ee;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -25,17 +23,15 @@ a { color: inherit; }
 .rule::before { left: -3px; } .rule::after { right: -4px; }
 @media (max-width: 640px) { .wrap { padding: 0 16px; } .rule { margin: 0 -16px; } }
 header { padding: 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.brand { display: inline-flex; align-items: baseline; gap: 6px; text-decoration: none; }
-.brand img { width: 28px; height: 28px; border-radius: 7px; }
-.brand b { font-size: 20px; letter-spacing: -.04em; font-weight: 600; }
-.brand b span { color: var(--accent); }
-.brand em { font-style: normal; font-size: 20px; font-weight: 400; letter-spacing: -0.04em; color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.brand .logo { display: block; height: 26px; width: auto; color: var(--brand); }
+.brand em { font-style: normal; font-size: 20px; font-weight: 400; letter-spacing: -0.04em; color: var(--muted); line-height: 1; padding-top: 2px; }
 .actions { display: flex; gap: 8px; align-items: center; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border: 0; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer;
   background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
-.button:hover { background: #2a2827; }
-.button.primary { background: var(--accent); color: #151414; box-shadow: inset 0 0 0 1px var(--accent); }
-.button.primary:hover { background: var(--accent-ink); }
+.button:hover { background: #ece8f5; }
+.button.primary { background: var(--accent); color: #ffffff; box-shadow: inset 0 0 0 1px var(--accent); }
+.button.primary:hover { background: #3f0c85; }
 .notice { margin: 18px 0 0; padding: 12px 16px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); font-size: 14px; }
 .banner { margin: 20px 0 18px; padding: 20px; border-radius: 8px; display: flex; align-items: center; gap: 14px; }
 .banner h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
@@ -113,7 +109,7 @@ footer { padding: 18px 0 40px; color: var(--muted); font-size: 13px; display: fl
 footer nav { display: flex; gap: 14px; flex-wrap: wrap; }
 footer a { color: var(--ink-2); text-decoration: none; }
 footer a:hover { color: var(--accent-ink); }
-.tip { position: absolute; left: 0; top: 0; z-index: 20; max-width: 260px; padding: 8px 10px; border-radius: 6px; background: #0e0d0d; color: var(--ink); font-size: 12px; line-height: 1.5; white-space: pre-line; box-shadow: 0 0 0 1px var(--line-strong), 0 8px 24px rgba(0,0,0,.4); pointer-events: none; }
+.tip { position: absolute; left: 0; top: 0; z-index: 20; max-width: 260px; padding: 8px 10px; border-radius: 6px; background: #18122b; color: #ffffff); font-size: 12px; line-height: 1.5; white-space: pre-line; box-shadow: 0 0 0 1px var(--line-strong), 0 8px 24px rgba(0,0,0,.4); pointer-events: none; }
 dialog { width: min(420px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong), 0 20px 60px rgba(0,0,0,.6); }
 dialog::backdrop { background: rgba(10,9,9,.7); }
 dialog form { padding: 22px; }
