@@ -9,7 +9,6 @@ Public status page for [senvor](https://usesenvor.com) at https://status.usesenv
 - `site/build.mjs` pre-renders `index.html`, `history/`, `status.json`, `llms.txt`, `robots.txt` and `sitemap.xml` from that data, so search engines and link previews see the current status. `.github/workflows/pages.yml` publishes it to GitHub Pages every 30 minutes and whenever the monitor sees the status change. In the browser, `site/app.mjs` refreshes from the data branch and the live senvor endpoint every minute.
 - senvor emails subscribers (double opt-in from the Subscribe button) when an incident opens and when it resolves.
 
-History before December 2026 comes from the same checks run against senvor when it was called Forke Mail.
 
 ## Going live
 

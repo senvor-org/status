@@ -7,6 +7,7 @@ import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import { renderBanner, renderSystems, renderMail, renderIncidents, renderHistory, summaryText, esc, SITE, MAIL, SUPPORT } from './render.mjs'
 
 const [input = 'data/status.json', out = '_site'] = process.argv.slice(2)
+const CONSENT = process.env.CONSENT_ORIGIN || 'https://usesenvor.com'
 const here = (f) => new URL(f, import.meta.url)
 let data = { version: 2, groups: [], components: {}, incidents: [] }
 try {
@@ -75,7 +76,7 @@ ${body}
   <div class="rule"></div>
   <footer>
     <span id="updated">Checked ${esc(new Date(updated).toISOString().slice(0, 16).replace('T', ' '))} UTC</span>
-    <nav><a href="/history/">Incident history</a><a href="/status.json">status.json</a><a href="https://usesenvor.com">usesenvor.com</a><a href="${MAIL}">Dashboard</a><a href="mailto:${SUPPORT}">${SUPPORT}</a></nav>
+    <nav><a href="/history/">Incident history</a><a href="/status.json">status.json</a><a href="https://usesenvor.com">usesenvor.com</a><a href="${MAIL}">Dashboard</a><a href="mailto:${SUPPORT}">${SUPPORT}</a><button type="button" class="link" data-cookie-preferences>Cookie preferences</button></nav>
   </footer>
 </div>
 <dialog id="subscribe" aria-labelledby="subscribe-title">
@@ -88,6 +89,7 @@ ${body}
   </form>
 </dialog>
 <script type="module" src="/app.mjs"></script>
+<script src="${CONSENT}/consent.js" defer></script>
 </body>
 </html>
 `
