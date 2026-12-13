@@ -174,3 +174,13 @@ dialog p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
 :where(*):focus-within::-webkit-scrollbar-thumb:horizontal { background-color: rgba(255, 122, 0, 0.7); }
 :where(pre, .overflow-x-auto, .overflow-x-scroll, .table) { scrollbar-color: transparent transparent; }
 :where(pre, .overflow-x-auto, .overflow-x-scroll, .table):is(:hover, :focus-within) { scrollbar-color: rgba(255, 122, 0, 0.7) transparent; }
+.missing { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 56px 0 72px; }
+.ascii-wrap { position: relative; width: 100%; max-width: 640px; height: 220px; }
+.ascii-wrap canvas { position: absolute; inset: 0; }
+.missing-kicker { margin: 28px 0 0; font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-ink); }
+.missing .page-title { margin-top: 10px; }
+.missing-actions { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+@media (max-width: 640px) { .ascii-wrap { height: 160px; } }
+
+header .actions, .missing-actions { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+@media (max-width: 440px) { header .actions, .missing-actions { grid-auto-flow: row; grid-auto-rows: 1fr; } }

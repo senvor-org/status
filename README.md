@@ -1,6 +1,6 @@
 # senvor Status
 
-Public status page for [senvor](https://usesenvor.com) at https://status.usesenvor.com.
+Public status page for [senvor](https://www.usesenvor.com) at https://status.usesenvor.com.
 
 - `monitor/components.json` lists the groups and components. A component either has a `url` (checked over HTTPS from GitHub Actions) or `"source": "mail"` (health read from `https://app.usesenvor.com/api/public/status`, which measures queue and event lag inside senvor). SMTP also gets a TLS check once senvor reports it enabled.
 - `monitor/check.mjs` runs every 5 minutes (`.github/workflows/monitor.yml`) and keeps `status.json` on the `data` branch: each component's state, 366 days of daily check counts and incidents. Each target gets three tries over 30 seconds; if every target fails and the runner cannot reach Google, GitHub or Cloudflare either, the run is discarded as a runner network problem. Incidents open after two bad runs in a row (about 10 minutes) and close on the next good one. Sub-components inherit an API outage without opening their own incidents.
