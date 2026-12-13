@@ -53,7 +53,7 @@
           "id": "dashboard",
           "name": "Dashboard",
           "description": "The app.usesenvor.com dashboard.",
-          "url": "https://app.usesenvor.com/login/",
+          "url": "https://app.usesenvor.com/",
           "expect": [
             200
           ]

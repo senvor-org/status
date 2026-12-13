@@ -65,7 +65,7 @@ function uptime(rows) {
 }
 
 function dayClass(t, hits) {
-  if (!t.checks) return 'none'
+  if (!t.checks) return hits.some(i => i.impact === 'down') ? 'down' : hits.length ? 'degraded' : 'unmonitored'
   if (t.down / t.checks >= 0.05) return 'down'
   if (hits.length || (t.down + t.degraded) / t.checks >= 0.02) return 'degraded'
   return 'operational'
@@ -78,7 +78,7 @@ function bars(items, keys, incidents) {
     const hits = incidents.filter((i) => ids.has(i.component) && i.started_at.slice(0, 10) <= t.key && (i.resolved_at || '9').slice(0, 10) >= t.key)
     const cls = dayClass(t, hits)
     const blips = t.down + t.degraded
-    const summary = !t.checks ? 'No data' : cls !== 'operational' ? `${pct((t.checks - t.down) / t.checks)} uptime` : blips ? `No downtime (${blips} slow ${blips === 1 ? 'check' : 'checks'}, no incident)` : 'No downtime'
+    const summary = !t.checks ? hits.length ? 'Incident recorded, no monitor checks' : 'No incidents reported, no monitor checks' : cls !== 'operational' ? `${pct((t.checks - t.down) / t.checks)} uptime` : blips ? `No downtime (${blips} slow ${blips === 1 ? 'check' : 'checks'}, no incident)` : 'No downtime'
     const tip = [fmtDay(t.key), summary, ...hits.map((i) => i.title || `${i.name}: ${i.reason || LABEL[i.impact]}`)].join('\n')
     return `<i class="${cls}" data-tip="${esc(tip)}"></i>`
   })
@@ -119,7 +119,7 @@ export function renderSystems(data, offset = 0, now = new Date()) {
   return `<section class="card" id="systems"><div class="card-head"><div><h2>System status</h2><p>Daily uptime, checked from outside our servers</p></div>
     <div class="range"><button type="button" class="nav" data-shift="1" aria-label="Earlier months"${canPrev ? '' : ' disabled'}>‹</button><span>${fmtMonth(new Date(end - (WINDOW - 1) * DAY))} – ${fmtMonth(end)}</span><button type="button" class="nav" data-shift="-1" aria-label="Later months"${offset ? '' : ' disabled'}>›</button></div></div>
     ${groups || '<p class="empty">No checks yet.</p>'}
-    <div class="legend"><span>${fmtDay(keys[0])}</span><span class="keys"><i class="operational"></i>Operational<i class="degraded"></i>Degraded<i class="down"></i>Outage<i class="none"></i>No data</span><span>${offset ? fmtDay(keys.at(-1)) : 'Today'}</span></div></section>`
+    <div class="legend"><span>${fmtDay(keys[0])}</span><span class="keys"><i class="operational"></i>Operational<i class="degraded"></i>Degraded<i class="down"></i>Outage<i class="unmonitored"></i>No incidents reported · no checks</span><span>${offset ? fmtDay(keys.at(-1)) : 'Today'}</span></div></section>`
 }
 
 export const DEFAULT_MAIL_WINDOW = '30d'
