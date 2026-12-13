@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
 import { renderBanner, renderSystems, renderMail, renderIncidents, renderHistory, summaryText, esc, SITE, MAIL, SUPPORT } from './render.mjs'
 
 const [input = 'data/status.json', out = '_site'] = process.argv.slice(2)
-const CONSENT = process.env.CONSENT_ORIGIN || 'https://usesenvor.com'
+const CONSENT = process.env.CONSENT_ORIGIN || 'https://www.usesenvor.com'
 const here = (f) => new URL(f, import.meta.url)
 let data = { version: 2, groups: [], components: {}, incidents: [] }
 try {
@@ -29,7 +29,7 @@ function page({ path, title, description, body, pageId }) {
     description,
     dateModified: updated,
     isPartOf: { '@type': 'WebSite', name: 'senvor Status', url: SITE + '/' },
-    about: { '@type': 'Organization', name: 'senvor', url: 'https://usesenvor.com', logo: SITE + '/favicon.svg', email: SUPPORT },
+    about: { '@type': 'Organization', name: 'senvor', url: 'https://www.usesenvor.com', logo: SITE + '/favicon.svg', email: SUPPORT },
   }
   return `<!doctype html>
 <html lang="en">
@@ -76,7 +76,7 @@ ${body}
   <div class="rule"></div>
   <footer>
     <span id="updated">Checked ${esc(new Date(updated).toISOString().slice(0, 16).replace('T', ' '))} UTC</span>
-    <nav><a href="/history/">Incident history</a><a href="/status.json">status.json</a><a href="https://usesenvor.com">usesenvor.com</a><a href="${MAIL}">Dashboard</a><a href="mailto:${SUPPORT}">${SUPPORT}</a><button type="button" class="link" data-cookie-preferences>Cookie preferences</button></nav>
+    <nav><a href="/history/">Incident history</a><a href="/status.json">status.json</a><a href="https://www.usesenvor.com">usesenvor.com</a><a href="${MAIL}">Dashboard</a><a href="mailto:${SUPPORT}">${SUPPORT}</a><button type="button" class="link" data-cookie-preferences>Cookie preferences</button></nav>
   </footer>
 </div>
 <dialog id="subscribe" aria-labelledby="subscribe-title">
@@ -156,6 +156,6 @@ await writeFile(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>${SITE}/history/</loc><lastmod>${updated.slice(0, 10)}</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
 </urlset>
 `)
-await writeFile(`${out}/404.html`, page({ path: '/404.html', pageId: 'missing', title: 'Page not found · senvor Status', description: 'This page does not exist.', body: '  <main><h1 class="page-title">Page not found</h1><p class="page-sub">This page does not exist.</p><a class="back" href="/">← Current status</a></main>' }).replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex">'))
-for (const f of ['style.css', 'app.mjs', 'render.mjs', 'favicon.svg', 'og.png', 'CNAME']) await copyFile(here(f), `${out}/${f}`)
+await writeFile(`${out}/404.html`, page({ path: '/404.html', pageId: 'missing', title: 'Page not found · senvor Status', description: 'This page does not exist.', body: '  <main class="missing"><div class="ascii-wrap"><canvas data-ascii-code="404" aria-hidden="true"></canvas></div><p class="missing-kicker">Error 404</p><h1 class="page-title">This page doesn\'t exist.</h1><p class="page-sub">The link may be old or mistyped.</p><div class="missing-actions"><a class="button primary" href="/">Current status</a><a class="button" href="https://www.usesenvor.com">usesenvor.com</a></div></main>\n<script type="module" src="/ascii.mjs"></script>' }).replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex">'))
+for (const f of ['style.css', 'app.mjs', 'render.mjs', 'ascii.mjs', 'favicon.svg', 'og.png', 'CNAME']) await copyFile(here(f), `${out}/${f}`)
 console.log(`built ${out}: ${summary.status}`)
